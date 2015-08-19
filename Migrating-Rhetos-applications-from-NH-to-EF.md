@@ -93,8 +93,8 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
         + `}`
     - or => Use `entityRepository.Subquery` property for the subquery, instead of `entityRepository.Query()` function.
 * Error `Unable to create a constant value of type '...'. Only primitive types or enumeration types are supported in this context.`
-    - Where(item => item.Reference == other) => Where(item => item.ReferenceID == other.ID)
-    - Where(item => someList.Contains(item.Reference)) => Where(item => someQuery.Contains(item.Reference)).
+    - `Where(item => item.Reference == other)` => `Where(item => item.ReferenceID == other.ID)`
+    - `Where(item => someList.Contains(item.Reference))` => `Where(item => someQuery.Contains(item.Reference))`.
 * Error `'Rhetos.Persistence.IPersistenceTransaction' does not contain a definition for 'ClearCache'`
     - `PersistenceTransaction.ClearCache()` => `EntityFrameworkContext.ClearCache()`
     - Or => `context.EntityFrameworkContext.ClearCache()`
@@ -115,3 +115,6 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
         + `(items, repository, parameter) => items.ToList().Where(item => OmegaCommonConcepts.Plugin.Utility.ExecuteValidationMethod("{0}", "{1}", item, repository)).AsQueryable()`
 * Error ExtComposableFilterBy threw exception: ``System.InvalidCastException: Unable to cast object of type 'System.Data.Entity.Infrastructure.DbQuery`1[...]' to type 'System.Linq.IQueryable`1[Common.Queryable....]'.``
     - => Funkcija koja implementira composable filter mora imati parametre tipa `IQueryable<Common.Queryable.module_entity>` umjesto `IQueryable<module.entity>`.
+* `LINQ to Entities does not recognize the method 'System.TimeSpan Subtract(System.DateTime)' method`
+ or `LINQ to Entities does not recognize the method 'System.TimeSpan Add(System.DateTime)' method` or `LINQ to Entities does not recognize the method 'System.DateTime AddDays(Double)' method` 
+    - => Use `AddDays` method of `System.Data.Entity.DbFunctions` class.
