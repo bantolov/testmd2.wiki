@@ -119,4 +119,4 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
  or `LINQ to Entities does not recognize the method 'System.TimeSpan Add(System.DateTime)' method` or `LINQ to Entities does not recognize the method 'System.DateTime AddDays(Double)' method` 
     - => Use `AddDays` method of `System.Data.Entity.DbFunctions` class.
 * `The specified cast from a materialized 'System.Int64' type to a nullable 'System.Int32' type is not valid.`
-    - => EntityFramework will not automatically convert the types when loading a `bigint` column from database into an `int` property. Use CAST(.. AS INT) in the SQL query to match database column and C# property type.
+    - => EntityFramework will not automatically convert the data when loading a `bigint` column from database into an `int` property. Use CAST(.. AS INT) in the SQL query to match database column and C# property type.
