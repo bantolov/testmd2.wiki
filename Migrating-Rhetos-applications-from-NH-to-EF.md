@@ -1,12 +1,20 @@
 # Migrating Rhetos applications from NH to EF
 
 When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is changed from *NHibernate* to *Entity Framework*.
+The following text describes breaking changes that require modifications in the application's DSL scripts and C# code.
 
-## New features
+**NOTE:** Some incompatibilities between NH and EF will result with run-time errors when executing LINQ queries.
+This means that whole application will have to be tested in order to validate that the migration is successful.
+The [Troubleshooting](#troubleshooting) chapter will help with fixing those errors:
+**search for the error message** and follow the instructions.
 
-* For reference properties, scalar Guid property is mapped to the database. Previously only navigation property was available in LINQ queries and in REST filter parameters. For example, the client had to use `item.Reference.ID` instead of `item.ReferenceID` in filters, now both options are available and `item.ReferenceID` is the preferred option.
+Table of contents:
 
-## Breaking changes
+1. [Heisenbugs](#heisenbugs)
+2. [Direct use of NHibernate](#direct-use-of-nhibernate)
+3. [Querying data](#querying-data)
+4. [Using repositories](#using-repositories)
+5. [Troubleshooting](#troubleshooting)
 
 ## Heisenbugs
 
@@ -15,7 +23,7 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
     - Isto za `inserted`.
     - Regex: `updatedOld\s+\.Zip\(updated\b`.
 
-### Direct use of NHibernate
+## Direct use of NHibernate
 
 * `_executionContext.NHibernateSession.Clear()`
     - => `context.EntityFrameworkContext.ClearCache()` or `container.Resolve<IPersistenceCache>.ClearCache()`
@@ -31,7 +39,7 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
     - => `context.SqlExecuter.ExecuteReader(...)`
     - or => `var sql = "SELECT * FROM {2}.{3}(@p0)"; return _executionContext.EntityFrameworkContext.Database.SqlQuery<{0}.{1}>(sql, parameter).ToList();`
 
-### Querying data
+## Querying data
 
 * Simple instances of a data structure class do not have navigation properties, such as references, Base, Extends_, and similiar. The navigation properties are available in LINQ queries only. Simple instances are typically used in FilterBy and Computed, or created with the "new" operator.
 * `IQueryable<{module}.{entity}>` => `IQueryable<Common.Queryable.{module}_{entity}>`
@@ -42,7 +50,7 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
 * `Guid.Parse("...")` => `new Guid("...")`
 * `SqlLike` => `Like`
 
-### Using repositories
+## Using repositories
 
 * `Implements` concept is now limited to scalar properties. In order to use navigation properties in the interface, use `ImplementsQueryable`.
 * `IWritableRepository` interface is removed (a new one exists with a generic parameter)
@@ -61,7 +69,7 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
     - `Query<FilterType>()` => `Query(null, typeof(FilterType))`
     - `Read<FilterType>()` => `Read(null, typeof(FilterType))`
 
-### Troubleshooting
+## Troubleshooting
 
 * Error: `'moduleX.entityX' does not contain a definition for 'propertyX'`
     - In resulting query of a ComposableFilterBy or a QueryableExtension:
@@ -116,7 +124,8 @@ When upgrading from **Rhetos v0.9** to **Rhetos v1.0**, the ORM framework is cha
 * Error ExtComposableFilterBy threw exception: ``System.InvalidCastException: Unable to cast object of type 'System.Data.Entity.Infrastructure.DbQuery`1[...]' to type 'System.Linq.IQueryable`1[Common.Queryable....]'.``
     - => Funkcija koja implementira composable filter mora imati parametre tipa `IQueryable<Common.Queryable.module_entity>` umjesto `IQueryable<module.entity>`.
 * `LINQ to Entities does not recognize the method 'System.TimeSpan Subtract(System.DateTime)' method`
- or `LINQ to Entities does not recognize the method 'System.TimeSpan Add(System.DateTime)' method` or `LINQ to Entities does not recognize the method 'System.DateTime AddDays(Double)' method` 
+ or `LINQ to Entities does not recognize the method 'System.TimeSpan Add(System.DateTime)' method`
+ or `LINQ to Entities does not recognize the method 'System.DateTime AddDays(Double)' method`
     - => Use `AddDays` method of `System.Data.Entity.DbFunctions` class.
 * `The specified cast from a materialized 'System.Int64' type to a nullable 'System.Int32' type is not valid.`
     - => EntityFramework will not automatically convert the data when loading a `bigint` column from database into an `int` property. Use CAST(.. AS INT) in the SQL query to match database column and C# property type.
