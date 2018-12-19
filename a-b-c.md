@@ -1,2 +1,2 @@
 test
-[d e f](d-e-f.md)
+[d e f](d-e-f)
