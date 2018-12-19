@@ -9,7 +9,7 @@ Application development
 * [Recommended plugins](...)
 * [Support](...)
 
-Contributions
+Contributing
 
 * [How to Contribute](https://github.com/Rhetos/Rhetos/wiki/How-to-Contribute)
 * [Framework development](...)
