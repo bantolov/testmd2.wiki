@@ -8,4 +8,4 @@ Application development with Rhetos
 
 * [Tutorials and samples](...)
 * [Recommended plugins](...)
-* [Support](...)
+* [Support](https://github.com/Rhetos/Rhetos/issues)
