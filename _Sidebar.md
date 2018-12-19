@@ -12,4 +12,4 @@ Application development
 Contributing
 
 * [How to Contribute](https://github.com/Rhetos/Rhetos/wiki/How-to-Contribute)
-* [Framework development](...)
+* [Framework development guidelines](...)
