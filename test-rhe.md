@@ -1,17 +1,6 @@
 ```cs
 Module DemoRowPermissions1
 {
-    Entity Division
-    {
-        ShortString Name;
-    }
-
-    Entity Employee
-    {
-        ShortString UserName;
-        Reference Division;
-    }
-
     Entity Document
     {
         ShortString Title;
