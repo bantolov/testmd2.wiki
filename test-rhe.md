@@ -1,4 +1,4 @@
-```cs
+```c
 Module DemoRowPermissions1
 {
     Entity Document
